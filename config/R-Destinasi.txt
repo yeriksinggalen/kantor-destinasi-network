@@ -1,0 +1,62 @@
+! Router Kantor (ISR4331) - router-on-a-stick, DHCP, dan ACL
+hostname R-Destinasi
+no ip domain-lookup
+!
+interface GigabitEthernet0/0/0
+ description Trunk-ke-SW-Kantor
+ no shutdown
+interface GigabitEthernet0/0/0.10
+ description VLAN10-ADMIN
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface GigabitEthernet0/0/0.20
+ description VLAN20-PEMASARAN
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+interface GigabitEthernet0/0/0.30
+ description VLAN30-LOKET
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip access-group LOKET-MASUK in
+interface GigabitEthernet0/0/0.40
+ description VLAN40-TAMU
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+ ip access-group TAMU-MASUK in
+interface GigabitEthernet0/0/0.99
+ description VLAN99-SERVER
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+ip dhcp excluded-address 192.168.40.1 192.168.40.10
+ip dhcp pool ADMIN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.99.10
+ip dhcp pool PEMASARAN
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.99.10
+ip dhcp pool LOKET
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.99.10
+ip dhcp pool TAMU
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.1
+ dns-server 192.168.99.10
+!
+ip access-list extended TAMU-MASUK
+ remark Tamu hanya boleh DHCP, DNS, dan web portal
+ permit udp any any eq bootps
+ permit udp 192.168.40.0 0.0.0.255 host 192.168.99.10 eq domain
+ permit tcp 192.168.40.0 0.0.0.255 host 192.168.99.10 eq www
+ deny ip 192.168.40.0 0.0.0.255 192.168.0.0 0.0.255.255
+ permit ip any any
+ip access-list extended LOKET-MASUK
+ remark Loket tidak boleh mengakses VLAN Admin
+ deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip any any

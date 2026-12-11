@@ -1,0 +1,36 @@
+! Switch Kantor (2960-24TT) - VLAN dan port akses
+hostname SW-Kantor
+vlan 10
+ name ADMIN
+vlan 20
+ name PEMASARAN
+vlan 30
+ name LOKET
+vlan 40
+ name TAMU
+vlan 99
+ name SERVER
+!
+interface FastEthernet0/1
+ description Trunk-ke-Router
+ switchport mode trunk
+interface FastEthernet0/2
+ description Server-Kantor
+ switchport mode access
+ switchport access vlan 99
+interface FastEthernet0/3
+ description PC-Admin
+ switchport mode access
+ switchport access vlan 10
+interface FastEthernet0/4
+ description PC-Pemasaran
+ switchport mode access
+ switchport access vlan 20
+interface FastEthernet0/5
+ description PC-Loket-Tiket
+ switchport mode access
+ switchport access vlan 30
+interface FastEthernet0/6
+ description AP-Tamu
+ switchport mode access
+ switchport access vlan 40
