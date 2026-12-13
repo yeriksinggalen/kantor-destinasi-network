@@ -1,5 +1,14 @@
 # Kantor-Destinasi-Network: Simulasi VLAN, DHCP, dan ACL Kantor Pengelola Destinasi Wisata
 
+<p align="center">
+  <a href="https://yeriksinggalen.github.io/karya-inovasi/kantor-destinasi/"><img alt="Coba Versi Online" src="https://img.shields.io/badge/Coba%20Versi%20Online-Buka%20Simulasi-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <b>Versi online:</b> <a href="https://yeriksinggalen.github.io/karya-inovasi/kantor-destinasi/">https://yeriksinggalen.github.io/karya-inovasi/kantor-destinasi/</a><br>
+  <sub>Latihan membaca ACL antar-VLAN di portal Karya Inovasi, dapat dibuka langsung di peramban tanpa instalasi dan tanpa login. Simulasi lengkap tetap dijalankan dengan Cisco Packet Tracer 9.0.</sub>
+</p>
+
 Repositori ini berisi simulasi jaringan kantor pengelola destinasi wisata yang dibuat dengan **Cisco Packet Tracer 9.0**. Simulasi ini memperlihatkan pemisahan jaringan per unit kerja dengan **VLAN**, pembagian alamat otomatis dengan **DHCP**, routing antar-VLAN dengan **router-on-a-stick**, dan pembatasan akses dengan **access control list (ACL)**.
 
 Simulasi ini dipakai sebagai contoh spesifik dalam buku *Sistem Informasi Manajemen* (BUKU SIM), subbab 2.6 *Jaringan Komputer* dan subbab 7.8 *Access Control*.
